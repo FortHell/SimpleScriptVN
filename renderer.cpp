@@ -181,7 +181,7 @@ int main() {
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_SAMPLES, 4);
     // Temporary size
-    GLFWwindow* win = glfwCreateWindow(100, 100, "KI ENGINE VR View", nullptr, nullptr);
+    GLFWwindow* win = glfwCreateWindow(100, 100, "SimpleScriptVN", nullptr, nullptr);
     glfwMakeContextCurrent(win);
     gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
 
