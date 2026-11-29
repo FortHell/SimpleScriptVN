@@ -1,6 +1,8 @@
 #pragma once
 
 #include <cstdint>
+#include <string>
+#include <string_view>
 
 enum class Opcodes : uint16_t {
     NO_OP,
@@ -20,6 +22,11 @@ enum class Opcodes : uint16_t {
 
 struct Sprite {
     uint32_t id = 0;
+    std::string path = "";
+    uint16_t posX = 0;
+    uint16_t posY = 0;
+    bool visible = true;
+
     void hide() const;
     void show() const;
     void move(int x, int y, int duration_ms = 0) const;
@@ -28,7 +35,9 @@ struct Sprite {
 
 struct Instruction {
     uint32_t id = 0;
-    Opcodes command = Opcodes::NO_OP;
+    std::string command = "";
 };
 
 Sprite SPRITE_SET(std::string_view path, int x, int y);
+void SPRITE_HIDE(uint32_t id);
+void SPRITE_SHOW(uint32_t id);
