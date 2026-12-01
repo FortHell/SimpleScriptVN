@@ -1,48 +1,81 @@
 #include "core.hpp"
 
+#include <iostream>
 #include <string>
 #include <string_view>
 #include <vector>
 #include <cstdint>
+#include <thread>
+#include <chrono>
 
+namespace {
 std::vector<Sprite> sprites;
-uint32_t next_id = 0;
+}
 
-Sprite SPRITE_SET(std::string_view path, int x, int y) {
+Sprite SPRITE_SET(std::string_view name, std::string_view path, int x, int y) {
     Sprite temp;
-    temp.id = next_id;
+    temp.id = sprites.size();
+    temp.name = name;
     temp.path = path;
     temp.posX = x;
     temp.posY = y;
 
-    ++next_id;
     sprites.push_back(temp);
 
     return temp;
 }
 
-void SPRITE_HIDE(uint32_t id) {
-    for (auto& sprite : sprites) {
-        if (sprite.id == id) {
-            sprite.visible = false;
-            break;
-        }
-    }
+// Pauses the thread for a set amount of milliseconds
+void SLEEP(uint32_t time_ms) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(time_ms));
 }
 
-void SPRITE_SHOW(uint32_t id) {
-    for (auto& sprite : sprites) {
-        if (sprite.id == id) {
-            sprite.visible = true;
-            break;
-        }
-    }
+// Terminates the thread
+void KILL() {
+    // Todo
+}
+
+void ECHO_NS(std::string_view msg, uint32_t time_ms, std::string_view name) {
+    // Todo
 }
 
 void Sprite::hide() const {
-    SPRITE_HIDE(this->id);
+    sprites[this->id].visible = false;
 }
 
 void Sprite::show() const {
-    SPRITE_SHOW(this->id);
+    sprites[this->id].visible = true;
+}
+
+void Sprite::anchor(Anchors anch) const {
+    sprites[this->id].anchorType = anch;
+}
+
+void Sprite::echo(std::string_view msg, uint32_t time_ms, std::string_view tempName) const {
+    if (tempName == "SPRITENAME") {
+        std::cout << "[" << sprites[this->id].name << "] " << msg;
+    }
+    else {
+        std::cout << "[" << tempName << "] " << msg;
+    }
+    
+    if (time_ms > 0) {
+        std::cout << "\n";
+        SLEEP(time_ms);
+    }
+    else {
+        std::cin.get();
+    }
+}
+
+void Sprite::move(int x, int y, int duration_ms, bool async) const {
+    // Todo
+}
+
+void Sprite::stop(bool onlyFFWD) const {
+    // Todo
+}
+
+void Sprite::render() const {
+    // Todo
 }

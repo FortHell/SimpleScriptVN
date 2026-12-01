@@ -22,6 +22,8 @@
 #include <charconv>
 #include <string_view>
 #include <array>
+#include <thread>
+#include <chrono>
 
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
@@ -190,7 +192,7 @@ int main() {
     glEnable(GL_FRAMEBUFFER_SRGB);
     glEnable(GL_MULTISAMPLE);
     glEnable(GL_CULL_FACE);
-    glfwSwapInterval(1);
+    glfwSwapInterval(0);
 
     // Shaders
     // Unlit Shader
@@ -263,6 +265,7 @@ int main() {
 
     // Resize to actual resolution
     glfwSetWindowSize(win, mirrorW, mirrorH);
+    glfwSetWindowPos(win, mirrorW / 6, mirrorH + mirrorH / 20);
 
     // FBO + depth
     GLuint fbo, depth;
@@ -292,8 +295,13 @@ int main() {
         std::cout << "MSAA FBO Failed!\n";
     }
 
+    double lastFpsTime = glfwGetTime();
+    int frameCount = 0;
+
     // main rendering loop
     while (!glfwWindowShouldClose(win)) {
+        double frameStart = glfwGetTime();
+
         glfwPollEvents();
 
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -327,6 +335,23 @@ int main() {
         glDisable(GL_DEPTH_TEST);
 
         glfwSwapBuffers(win);
+
+        double targetTime = frameStart + (1.0 / 120.0);
+
+        if (targetTime - glfwGetTime() > 0.0015) {
+            int micros = (targetTime - glfwGetTime() - 0.0015) * 1000000;
+            std::this_thread::sleep_for(std::chrono::microseconds(micros));
+        }
+
+        while (glfwGetTime() < targetTime) {}
+
+        ++frameCount;
+        double now = glfwGetTime();
+        if (now - lastFpsTime >= 1.0) {
+            std::cout << "FPS: " << frameCount / (now - lastFpsTime) << "\n";
+            frameCount = 0;
+            lastFpsTime = now;
+        }
     }
 
     glfwTerminate();
