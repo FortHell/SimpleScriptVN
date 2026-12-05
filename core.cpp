@@ -36,7 +36,20 @@ void KILL() {
 }
 
 void ECHO_NS(std::string_view msg, uint32_t time_ms, std::string_view name) {
-    // Todo
+    if (name != "") {
+        std::cout << "[" << name << "] " << msg;
+    }
+    else {
+        std::cout << msg;
+    }
+    
+    if (time_ms > 0) {
+        std::cout << "\n";
+        SLEEP(time_ms);
+    }
+    else {
+        std::cin.get();
+    }
 }
 
 void Sprite::hide() const {

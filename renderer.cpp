@@ -29,6 +29,8 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+#include "helper.hpp"
+
 std::string loadShader(const std::string& path) {
     std::ifstream file(path);
     if (!file.is_open()) {
@@ -171,6 +173,22 @@ static const float floorVerts[] = {
 
 static const uint16_t floorIdx[] = { 0, 3, 2, 2, 1, 0 };
 
+double getFpsValue() {
+    std::string val = helper::readValue("settings.json", "fpsCap");
+
+    try {
+        if (std::stod(val) > 0) {
+            std::cout << "Read FPS cap: " << val << "\n";
+            return std::stod(val);
+        }
+    }
+    catch (...) {
+        std::cerr << "Did not read FPS cap. Invalid value. Defaulting to 120.\n";
+    }
+
+    return 120.0;
+}
+
 int main() {
     // GL window
     #ifndef _WIN32
@@ -298,6 +316,8 @@ int main() {
     double lastFpsTime = glfwGetTime();
     int frameCount = 0;
 
+    double fpsCap = getFpsValue();
+
     // main rendering loop
     while (!glfwWindowShouldClose(win)) {
         double frameStart = glfwGetTime();
@@ -307,7 +327,7 @@ int main() {
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
         glEnable(GL_DEPTH_TEST);
         glViewport(0, 0, W, H);
-        glClearColor(0.2f, 0.3f, 0.5f, 1.0f);
+        glClearColor(20.0f/255.0f, 32.0f/255.0f, 43.0f/255.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         glm::quat q(1.0f, 0.0f, 0.0f, 0.0f);
@@ -318,14 +338,14 @@ int main() {
 
         glUseProgram(shp_unlit);
 
-        // Draw floor
-        glm::mat4 floorM = glm::translate(glm::mat4(1), glm::vec3(450.0f, 450.0f, 0.0f));
-        floorM = glm::scale(floorM, glm::vec3(10.0f, 10.0f, 1.0f));
+        // Draw UI panel
+        glm::mat4 floorM = glm::translate(glm::mat4(1), glm::vec3(980.0f, 550.0f, 0.0f));
+        floorM = glm::scale(floorM, glm::vec3(160.0f, 90.0f, 1.0f));
         floorM = glm::rotate(floorM, glm::radians(90.0f), glm::vec3(1.0f, 0.0f, 0.0f));
         glm::mat4 floorMVP = P * V * floorM;
 
         glUniformMatrix4fv(mvpLoc, 1, GL_FALSE, glm::value_ptr(floorMVP));
-        glUniform3f(colLoc, 1.0f, 0.2f, 0.4f);
+        glUniform3f(colLoc, 79.0f/255.0f, 52.0f/255.0f, 87.0f/255.0f);
         glBindVertexArray(fvao);
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, 0);
 
@@ -336,7 +356,7 @@ int main() {
 
         glfwSwapBuffers(win);
 
-        double targetTime = frameStart + (1.0 / 120.0);
+        double targetTime = frameStart + (1.0 / fpsCap);
 
         if (targetTime - glfwGetTime() > 0.0015) {
             int micros = (targetTime - glfwGetTime() - 0.0015) * 1000000;
