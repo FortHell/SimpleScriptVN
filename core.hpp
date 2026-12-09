@@ -4,22 +4,6 @@
 #include <string>
 #include <string_view>
 
-enum class Opcodes : uint16_t {
-    NO_OP,
-    BG_SET,
-    BG_RESIZE,
-    BG_SWAP,
-    SPRITE_SET,
-    SPRITE_HIDE,
-    SPRITE_SHOW,
-    SPRITE_MOVE,
-    SPRITE_STOP,
-    ECHO,
-    SLEEP,
-    SKIP,
-    KILL
-};
-
 enum class Anchors : uint16_t {
     TOPLEFT,
     TOPCENTER,

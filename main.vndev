@@ -1,0 +1,7 @@
+ui
+    set sprite dave as dave-1.png
+    name dave "Dave"
+    move dave to 0,200
+    anchor dave at bottomcenter
+    render dave
+endui
