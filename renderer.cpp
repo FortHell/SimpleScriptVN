@@ -190,6 +190,7 @@ double getFpsValue() {
 }
 
 int main() {
+    std::setlocale(LC_NUMERIC, "C");
     // GL window
     #ifndef _WIN32
         glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
@@ -320,6 +321,11 @@ int main() {
 
     // main rendering loop
     while (!glfwWindowShouldClose(win)) {
+        // Ctrl + Q, close window
+        if (glfwGetKey(win, GLFW_KEY_Q) == GLFW_PRESS && (glfwGetKey(win, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS || glfwGetKey(win, GLFW_KEY_RIGHT_CONTROL) == GLFW_PRESS)) {
+            glfwSetWindowShouldClose(win, GLFW_TRUE);
+        }
+
         double frameStart = glfwGetTime();
 
         glfwPollEvents();
@@ -338,14 +344,36 @@ int main() {
 
         glUseProgram(shp_unlit);
 
-        // Draw UI panel
-        glm::mat4 floorM = glm::translate(glm::mat4(1), glm::vec3(980.0f, 550.0f, 0.0f));
-        floorM = glm::scale(floorM, glm::vec3(160.0f, 90.0f, 1.0f));
+        // Draw UI panel 1
+        glm::mat4 floorM = glm::translate(glm::mat4(1), glm::vec3(960.0f, 550.0f, 0.0f));
+        floorM = glm::scale(floorM, glm::vec3(160.0f, 990.0f, 1.0f));
         floorM = glm::rotate(floorM, glm::radians(90.0f), glm::vec3(1.0f, 0.0f, 0.0f));
         glm::mat4 floorMVP = P * V * floorM;
 
         glUniformMatrix4fv(mvpLoc, 1, GL_FALSE, glm::value_ptr(floorMVP));
         glUniform3f(colLoc, 79.0f/255.0f, 52.0f/255.0f, 87.0f/255.0f);
+        glBindVertexArray(fvao);
+        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, 0);
+
+        // Draw UI panel 2
+        floorM = glm::translate(glm::mat4(1), glm::vec3(960.0f, 550.0f, 0.1f));
+        floorM = glm::scale(floorM, glm::vec3(45.0f, 13.0f, 1.0f));
+        floorM = glm::rotate(floorM, glm::radians(90.0f), glm::vec3(1.0f, 0.0f, 0.0f));
+        floorMVP = P * V * floorM;
+
+        glUniformMatrix4fv(mvpLoc, 1, GL_FALSE, glm::value_ptr(floorMVP));
+        glUniform3f(colLoc, 10.0f/255.0f, 10.0f/255.0f, 10.0f/255.0f);
+        glBindVertexArray(fvao);
+        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, 0);
+
+        // Draw UI panel 3
+        floorM = glm::translate(glm::mat4(1), glm::vec3(960.0f, 350.0f, 0.2f));
+        floorM = glm::scale(floorM, glm::vec3(45.0f, 13.0f, 1.0f));
+        floorM = glm::rotate(floorM, glm::radians(90.0f), glm::vec3(1.0f, 0.0f, 0.0f));
+        floorMVP = P * V * floorM;
+
+        glUniformMatrix4fv(mvpLoc, 1, GL_FALSE, glm::value_ptr(floorMVP));
+        glUniform3f(colLoc, 10.0f/255.0f, 10.0f/255.0f, 10.0f/255.0f);
         glBindVertexArray(fvao);
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, 0);
 
